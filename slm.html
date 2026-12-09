@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link href="https://fonts.googleapis.com/css2?family=Changa:wght@200..800&display=swap" rel="stylesheet">
+  <title>شكلي</title>
+<style>
+  *{
+    margin: 0;
+    padding: 0;
+    font-family: Changa;
+  }
+  body {
+    background: linear-gradient(135deg,#460f53,#320535,#3b073a);
+    background-size:100% 100vh;
+  }
+label{
+  color: #fff;
+  font-size: 15px;
+  padding: 1px;
+  
+}
+input[type="range"]{
+  height: 150px;
+writing-mode: vertical-lr;
+  direction: rtl;
+  width: auto;
+  appearance: none;
+  &::-webkit-slider-thumb {
+  appearance: none;
+  background-color:white;
+    width: 15px;
+  height: 10px;
+}
+&::-webkit-slider-runnable-track{
+  background:#f493e6;
+  }
+}
+input[max="344"]{
+  &::-webkit-slider-runnable-track{
+  background:#e66ded;
+  }
+}
+  #setting,#write{
+    display: flex;
+    flex-flow: row;
+    gap: 15px;
+    align-items: center;
+  justify-content: center;
+    background: none;
+  }
+ #write {
+   gap: 10px;
+ }
+#colors {
+  display: flex;
+    align-items: center;
+  justify-content: center;
+  width: 30%;
+  flex-flow:column;
+  gap:0;
+  padding: 5px 5px;
+  color: #fff ;
+}
+  input[type="color"] {
+  -webkit-appearance: none;
+  appearance: none;
+  border: none;
+  padding: 0;
+  background: none;
+  outline: none;
+  width: 50px;
+  height: 20px;
+  }
+  input[type="color"]::-webkit-color-swatch-wrapper {
+  padding:0;
+  background: none;
+  border: none;
+}
+
+input[type="color"]::-webkit-color-swatch {
+  border: 2px black solid;
+}
+
+input[type="color"]::-moz-color-swatch {
+  border: none;
+}
+#allsurface {
+  background:linear-gradient(135deg,grey,#fff,grey);
+  color:purple;
+  font-size: 15px;
+  text-align: center;
+  border-left: none;
+  width: 50%;
+}
+#settingshape {
+  width: 100%;
+  display: flex;
+  flex-flow: row;  
+}
+#allsetting{
+padding: 10px;
+}
+@media print {
+  #allsetting,#colors,button { display: none; }
+ svg { zoom: 1.5;}
+}
+button {
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  color: #fff;
+}
+#stg {
+  width: 20%;
+  display: flex;
+    align-items: center;
+  justify-content: center;
+}
+</style>
+</head>
+<body>
+<header id="allsetting">
+ <div id="setting">
+  <input type="range" max="344" id="x1">
+    <input type="range" max="400"id="y1">
+    <input type="range" max="344" id="x2">
+    <input type="range" max="400"  id="y2">
+    <input type="range" max="344" id="x3">
+    <input type="range" max="400" id="y3">
+    <input type="range" max="344" id="x4">
+    <input type="range" max="400"id="y4">
+    <input type="range" max="344" id="x5">
+    <input type="range" max="400"  id="y5">
+    <input type="range" max="344" id="x6">
+    <input type="range" max="400" id="y6">
+</div>
+<div id="write">
+    <label>x1</label>
+   <label>y1</label>
+  <label>x2</label>
+  <label>y2</label>
+  <label>x3</label>
+  <label>y3</label>
+  <label>x4</label>
+  <label>y4</label>
+  <label>x5</label>
+  <label>y5</label>
+  <label>x6</label>
+  <label>y6</label>
+</div> 
+</header>
+
+<header id="settingshape">
+  
+<div id="colors">
+  <input type="color" value="#fff" id="colorshape">
+  <input type="color"  id="colorborder">
+</div>
+  <div id="stg">
+   <button onclick="saveImg()"><i class="fa-solid fa-print"></i></button>   
+  </div>
+
+  <div id="allsurface">
+  <span>مساحة:</span>
+  <span id="surface">0</span>  
+  </div>  
+</header>
+  <svg  width="100%" height="400" style="-webkit-print-color-adjust: exact;  print-color-adjust: exact;padding-top: 10px; ">
+        <polygon id="poly" points="" style="fill:yellow;stroke:green;stroke-width:5;fill-rule:evenodd;" />
+  </svg>
+<script>
+label = document.querySelectorAll("label")
+inputRange = document.querySelectorAll("input[type=range]")
+  label.forEach((lbl,a) =>{
+  inputRange[a].value=0
+  inputRange[a].oninput=()=>{
+    draw()
+  }
+  })
+
+  function draw() {
+  poly.setAttribute("points",`${x1.value},${y1.value} ${x2.value},${y2.value} ${x3.value},${y3.value} ${x4.value},${y4.value} ${x5.value},${y5.value} ${x6.value},${y6.value}`)
+  surface.innerText = Math.abs((x1.value*y2.value-x2.value*y1.value)+(x2.value*y3.value-x3.value*y2.value)+(x3.value*y4.value-x4.value*y3.value)+(x4.value*y5. value-x5.value*y4.value)+(x5.value*y6.value-x6.value*y5.value)+(x6.value*y1.value-x1.value*y6.value))/2
+  }
+
+colorborder.oninput = ()=>{
+  poly.style.stroke = colorborder.value
+}
+colorshape.oninput = ()=>{
+  poly.style.fill = colorshape.value
+}
+  function saveImg() {
+  const svg = document.querySelector("svg");
+  const text = new XMLSerializer().serializeToString(svg);
+  const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(text);
+
+  const img = new Image();
+  img.onload = () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = svg.clientWidth;
+    canvas.height = svg.clientHeight;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "white";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0);
+
+    const a = document.createElement("a");
+    a.href = canvas.toDataURL("image/png");
+    a.download = "drawing.png";
+    a.click();
+  };
+  img.src = url;
+  }
+</script>
+</body>
+</html>
